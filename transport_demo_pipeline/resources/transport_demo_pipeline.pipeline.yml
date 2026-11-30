@@ -1,0 +1,17 @@
+resources:
+  pipelines:
+    transport_demo_pipeline:
+      name: transport_demo_pipeline
+      configuration:
+        "end_date": "2025-12-31"
+        "start_date": "2025-01-01"
+      libraries:
+        - glob:
+            include: ../src/transport_demo_pipeline/transformations/**
+      catalog: transport_v2
+      channel: CURRENT
+      continuous: false
+      photon: true
+      root_path: ../src/transport_demo_pipeline
+      schema: bronze
+      serverless: true
